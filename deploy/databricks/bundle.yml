@@ -1,0 +1,46 @@
+bundle:
+  name: creditpulse-mlops
+
+variables:
+  catalog:
+    default: main
+  schema:
+    default: mlops
+
+artifacts:
+  creditpulse:
+    type: whl
+    build: python -m pip wheel . -w dist
+    path: ../..
+
+resources:
+  jobs:
+    creditpulse_train:
+      name: creditpulse-train-and-govern
+      tasks:
+        - task_key: train
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_DS3_v2
+            num_workers: 1
+          python_wheel_task:
+            package_name: creditpulse_mlops
+            entry_point: creditpulse
+            parameters:
+              - demo
+              - --rows
+              - "10000"
+              - --artifact-dir
+              - /dbfs/FileStore/creditpulse/artifacts
+              - --report-dir
+              - /dbfs/FileStore/creditpulse/reports
+          libraries:
+            - whl: ../../dist/*.whl
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+

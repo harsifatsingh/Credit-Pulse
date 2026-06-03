@@ -1,0 +1,40 @@
+{
+  "project_name": "CreditPulse MLOps",
+  "domain": "regulated_banking_credit_risk",
+  "owner": "Enterprise AI Infrastructure",
+  "random_seed": 42,
+  "governance": {
+    "minimum_auc": 0.72,
+    "maximum_group_tpr_gap": 0.18,
+    "maximum_group_approval_gap": 0.22,
+    "maximum_psi": 0.20,
+    "blocked_training_columns": [
+      "client_id",
+      "age_band",
+      "province",
+      "target_default"
+    ]
+  },
+  "model": {
+    "learning_rate": 0.06,
+    "epochs": 1200,
+    "l2_penalty": 0.005,
+    "decision_threshold": 0.35
+  },
+  "features": {
+    "numeric": [
+      "annual_income",
+      "credit_utilization",
+      "debt_to_income",
+      "delinquency_count",
+      "relationship_tenure_months",
+      "monthly_cash_flow",
+      "recent_credit_inquiries",
+      "digital_activity_score"
+    ],
+    "categorical": [
+      "employment_status",
+      "customer_segment"
+    ]
+  }
+}

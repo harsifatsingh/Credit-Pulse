@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+mlruns/
+artifacts/*.pkl
+artifacts/*.json
+artifacts/*.md
+data/raw/*.csv
+data/processed/*.csv

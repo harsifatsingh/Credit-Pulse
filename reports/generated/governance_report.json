@@ -1,0 +1,76 @@
+{
+  "drift": {
+    "annual_income": 0.014355766202395249,
+    "credit_utilization": 0.0062043249363570386,
+    "debt_to_income": 0.010136212872532593,
+    "delinquency_count": 4.3553727076477355e-06,
+    "digital_activity_score": 0.0027599363114889667,
+    "monthly_cash_flow": 0.005030245929269372,
+    "recent_credit_inquiries": 0.002759234885668615,
+    "relationship_tenure_months": 0.006276392678527932
+  },
+  "gates": [
+    {
+      "detail": "Model must clear minimum discrimination performance before packaging.",
+      "name": "minimum_auc",
+      "observed": 0.7806,
+      "passed": true,
+      "threshold": 0.72
+    },
+    {
+      "detail": "True positive rate gap across age_band groups.",
+      "name": "group_tpr_gap",
+      "observed": 0.0567,
+      "passed": true,
+      "threshold": 0.18
+    },
+    {
+      "detail": "Approval rate gap across age_band groups.",
+      "name": "group_approval_gap",
+      "observed": 0.0447,
+      "passed": true,
+      "threshold": 0.22
+    },
+    {
+      "detail": "Population stability index detects train/serve distribution shift.",
+      "name": "maximum_feature_psi",
+      "observed": 0.0144,
+      "passed": true,
+      "threshold": 0.2
+    },
+    {
+      "detail": "Sensitive and identifier columns must stay out of the feature contract.",
+      "name": "blocked_feature_exclusion",
+      "observed": "none",
+      "passed": true,
+      "threshold": "no blocked columns in training signature"
+    }
+  ],
+  "group_metrics": {
+    "18-29": {
+      "approval_rate": 0.5675675675675675,
+      "fpr": 0.2556390977443609,
+      "support": 222.0,
+      "tpr": 0.6966292134831461
+    },
+    "30-44": {
+      "approval_rate": 0.5764895330112721,
+      "fpr": 0.2694300518134715,
+      "support": 621.0,
+      "tpr": 0.676595744680851
+    },
+    "45-59": {
+      "approval_rate": 0.5342960288808665,
+      "fpr": 0.30994152046783624,
+      "support": 554.0,
+      "tpr": 0.7169811320754716
+    },
+    "60+": {
+      "approval_rate": 0.5789473684210527,
+      "fpr": 0.21739130434782608,
+      "support": 152.0,
+      "tpr": 0.7333333333333333
+    }
+  },
+  "passed": true
+}
