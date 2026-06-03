@@ -1,15 +1,17 @@
-# CreditPulse MLOps
+# Credit Pulse
 
-Governed banking MLOps accelerator for reproducible credit-risk model delivery.
+Governed MLOps system for reproducible credit-risk model delivery.
 
-This project is built for the exact skill set behind enterprise AI infrastructure roles: Python
-modules instead of notebooks, repeatable training, MLflow-ready tracking, governance gates, audit
-artifacts, model serving, CI, and cloud deployment templates for Azure and Databricks.
+Credit Pulse started from a practical question: what would it take to move a tabular ML model past a
+notebook and into a delivery path that could survive review, testing, deployment, and monitoring?
+The project focuses on the parts of applied ML that usually get skipped in small demos: repeatable
+training, explicit feature contracts, model packaging, release gates, audit evidence, and a serving
+interface that uses the same artifact produced by the pipeline.
 
-## Why This Project Stands Out
+## What It Does
 
-Most ML portfolio projects stop at a model score. CreditPulse treats the model as one part of an
-enterprise delivery system:
+Most ML projects stop at a validation score. Credit Pulse treats the model as one part of a complete
+delivery system:
 
 - Reproducible synthetic banking dataset with deterministic seeds.
 - Production-style Python package with CLI, tests, typed interfaces, and no required notebooks.
@@ -20,19 +22,18 @@ enterprise delivery system:
 - FastAPI inference service with Pydantic request validation.
 - Azure Container Apps, Docker, Databricks Asset Bundle, and GitHub Actions templates.
 
-## Role Fit Matrix
+## Technical Highlights
 
-| Job description signal | Where it appears in this repo |
+| Area | Implementation |
 | --- | --- |
-| MLOps strategy and repeatable AI/ML delivery | `src/creditpulse/pipeline.py`, `Makefile`, `.github/workflows/ci.yml` |
-| Enterprise governance | `src/creditpulse/governance.py`, `docs/model-risk-control-map.md` |
-| Production Python modules | `src/creditpulse/*`, no notebook dependency |
-| MLflow | `src/creditpulse/mlflow_tracking.py`, optional `.[mlflow]` extra |
-| Azure and cloud knowledge | `deploy/azure/container-app.bicep`, `deploy/docker/Dockerfile` |
-| Databricks Platform | `deploy/databricks/bundle.yml`, `deploy/databricks/train_workflow.py` |
-| TDD and documentation | `tests/*`, `docs/*` |
-| LLM solution experience | `src/creditpulse/llm_review.py`, policy-review adapter pattern |
-| Git/GitHub workflow | CI, structured repo, deterministic demo command |
+| Reproducible pipeline | `src/creditpulse/pipeline.py`, deterministic seeds, CLI entrypoints |
+| Feature contract | `src/creditpulse/features.py`, packaged train-time schema |
+| Model governance | `src/creditpulse/governance.py`, executable release gates |
+| Audit evidence | generated model cards, metrics, signatures, and governance reports |
+| Model tracking | optional MLflow integration with local fallback |
+| Serving | FastAPI endpoint with Pydantic request validation |
+| Cloud handoff | Docker, Azure Container Apps, and Databricks Asset Bundle templates |
+| Quality workflow | Ruff, mypy, pytest, GitHub Actions |
 
 ## Architecture
 
@@ -100,16 +101,12 @@ curl -X POST http://localhost:8000/predict \
   }'
 ```
 
-## Demo Narrative
+## Design Notes
 
-The strongest way to present this project in an interview:
-
-1. "I built this as an enterprise MLOps project, so the unit of value is not only the model. It is
-   the repeatable path from data to governed deployment."
-2. "The training pipeline refuses to package a model unless it clears governance gates."
-3. "The model card and policy review are generated artifacts, not manually written documents."
-4. "Cloud deployment files are separated from the local core, which keeps the demo reproducible
-   while showing how it would move into Azure or Databricks."
+The project intentionally keeps the core workflow runnable on a laptop while still modeling the way
+the same system could be handed off to a larger platform. The training and governance code does not
+depend on notebooks, cloud accounts, or a running tracking server. Optional integrations are isolated
+so the local demo remains deterministic and the deployment pieces can evolve independently.
 
 ## Repository Layout
 
@@ -124,11 +121,12 @@ deploy/docker/            API container
 reports/generated/        Demo-generated audit artifacts
 ```
 
-## Recruiter-Visible Outcomes
+## Generated Evidence
 
 After running the demo, open `reports/generated/model_card.md` and
-`reports/generated/governance_report.json`. Those two files show the strongest signal: this is a
-model delivery system with controls, not a one-off classifier.
+`reports/generated/governance_report.json`. Those two files summarize the release candidate:
+performance metrics, feature contract, blocked-feature checks, group metrics, drift values, and the
+final governance decision.
 
 ## More Documentation
 
@@ -136,5 +134,4 @@ model delivery system with controls, not a one-off classifier.
 - `docs/data-card.md`: synthetic data purpose, excluded fields, and limitations
 - `docs/model-risk-control-map.md`: executable governance controls
 - `docs/failure-modes-and-remediation.md`: what to do when a gate fails
-- `docs/recruiter-demo-script.md`: how to present the project in interviews
 - `SECURITY.md`: security and responsible AI notes
